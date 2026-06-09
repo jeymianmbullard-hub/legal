@@ -1,0 +1,13 @@
+title: Legal
+description: Terms of Service and Privacy Policy for Jey Bullard's projects.
+theme: jekyll-theme-cayman
+markdown: kramdown
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - "*.md"
+exclude:
+  - README.md
