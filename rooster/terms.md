@@ -6,7 +6,7 @@ title: Rooster — Terms of Service
 # Rooster — Terms of Service
 
 **Effective date:** June 9, 2026
-**Last updated:** June 9, 2026
+**Last updated:** June 9, 2026 (safeguards section added)
 
 These Terms of Service ("Terms") govern your use of **Rooster** ("the Bot," "we," "us," "our"), a Discord application operated by Jey M. Bullard. By installing, inviting, or using Rooster in a Discord server, or by purchasing a premium subscription to Rooster, you agree to these Terms. If you do not agree, do not use the Bot.
 
@@ -66,7 +66,15 @@ Each tier (including the free tier) has a usage quota — a maximum number of ro
 - Your submission of a prompt (including the target user's identifier and any "about" text you provide) is also governed by **Anthropic's [Usage Policy](https://www.anthropic.com/legal/aup)**. You agree not to use Rooster to submit prompts that violate that policy.
 - The operator relies on Anthropic's model and Anthropic's own safety systems and cannot guarantee how the model will respond to any given input.
 
-**Reporting bad output.** If a roast violates these Terms, Discord's rules, or applicable law — or if you simply believe the output is harmful — server admins should remove the message and may report it to **jeymian.m.bullard@gmail.com** with a copy of the text, the server, and the approximate time. Reports are reviewed and may result in tightening the system prompt, restricting features, lowering a server's spice level, or removing the Bot from a server.
+**Reporting bad output.** If a roast violates these Terms, Discord's rules, or applicable law — or if you simply believe the output is harmful — you have two paths: (a) run `/rooster report` in the channel, or right-click the offending message and choose **Apps → Report roast**, which logs the report for operator review; or (b) email **jeymian.m.bullard@gmail.com** with a copy of the text, the server, and the approximate time. Reports may result in tightening the system prompt, restricting features, lowering a server's spice level, or removing the Bot from a server.
+
+**Built-in safeguards (informational, not a warranty).** Rooster currently runs the following safeguards before any roast is generated:
+
+- **Global opt-out.** Any user can run `/rooster no_thanks` to make themselves un-roastable in every server Rooster operates in. Rooster will refuse to target them via any trigger (slash command, mention, context menu, random interjection).
+- **Crisis suppression.** Rooster detects common phrasings of suicidal ideation, self-harm intent, overdose intent, and threats of violence toward others. When detected, Rooster will not generate a roast and will instead post crisis resources (988 Suicide & Crisis Lifeline, Crisis Text Line, and an international helpline finder). This is a regex-based safety net; it is not a substitute for professional help, and it will sometimes fail to detect a real signal or trigger on a joke.
+- **Built-in content rules.** The system prompt forbids slurs, attacks on protected characteristics, threats, sexual content, doxxing, and roasting of users who appear to be minors.
+
+These safeguards are operated in good faith but are not guaranteed to be effective in every case. They are described here to inform you, not to create any warranty.
 
 **No defamation by proxy.** Because roast text is produced by a third-party AI and not authored by the operator, the operator does not adopt or endorse any factual claim that a roast may appear to make. To the maximum extent permitted by law, the operator disclaims liability for the content of any individual roast that emerges from the model.
 

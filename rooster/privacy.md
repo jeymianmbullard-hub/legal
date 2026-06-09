@@ -6,7 +6,7 @@ title: Rooster — Privacy Policy
 # Rooster — Privacy Policy
 
 **Effective date:** June 9, 2026
-**Last updated:** June 9, 2026
+**Last updated:** June 9, 2026 (added /rooster no_thanks + /rooster report)
 
 This Privacy Policy explains what data **Rooster** ("the Bot," "we," "us") collects when you use it in a Discord server, how we use that data, who we share it with, and the rights you have over it. Rooster is operated by Jey M. Bullard.
 
@@ -61,8 +61,10 @@ We may keep anonymized, aggregated statistics (e.g. "total roasts generated this
 
 You have controls built directly into the Bot:
 
+- **`/rooster no_thanks`** — global opt-out. Once you run it, Rooster will refuse to roast you in **any server** it is in, regardless of who asks — including via slash command, mention, context menu, or random interjection. Run `/rooster yes_roast_me` to undo it.
 - **`/rooster dossier_optout`** — wipes your own dossier in the server where you run it. Future messages will rebuild it unless you re-run the command or a server admin disables the dossier feature.
 - **`/rooster dossier_wipe @user`** — server moderators can wipe any user's dossier in their server. Regular users can use this command to wipe their own dossier.
+- **`/rooster report`** (or right-click any Rooster message → Apps → **Report roast**) — flag a roast you believe crossed a line. Reports are logged for operator review.
 - **Server admins** can disable the dossier feature entirely, restrict Rooster to specific channels, or lower the spice level at any time.
 - **Removing Rooster from your server** deletes that server's config, dossiers, and usage counters within 30 days.
 
