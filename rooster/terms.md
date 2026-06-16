@@ -6,13 +6,13 @@ title: Rooster — Terms of Service
 # Rooster — Terms of Service
 
 **Effective date:** June 9, 2026
-**Last updated:** June 9, 2026 (safeguards section added)
+**Last updated:** June 16, 2026 (updated data-handling description; Rooster no longer stores per-user data)
 
 These Terms of Service ("Terms") govern your use of **Rooster** ("the Bot," "we," "us," "our"), a Discord application operated by Jey M. Bullard. By installing, inviting, or using Rooster in a Discord server, or by purchasing a premium subscription to Rooster, you agree to these Terms. If you do not agree, do not use the Bot.
 
 ## 1. What Rooster is
 
-Rooster is an entertainment bot for Discord that produces short, comedic "roasts" of users in response to slash commands, mentions, context-menu actions, and occasional random interjections in channels where it is allowed. Rooster itself is a **thin relay**: when you invoke it, the Bot constructs a prompt (including your input, the target user's public Discord profile, and — where enabled — the per-server dossier described in our Privacy Policy) and submits it to a **third-party large language model**, currently **Anthropic's Claude**. Anthropic's model generates the roast text, and Rooster posts the model's response back to your Discord channel. The operator does not author, pre-review, edit, or approve individual roasts before they are posted. All output is AI-generated, fictional, and intended as parody. See Section 7 ("AI-generated content") for important details about how this affects responsibility for output.
+Rooster is an entertainment bot for Discord that produces short, comedic "roasts" of users in response to slash commands, mentions, context-menu actions, and occasional random interjections in channels where it is allowed. Rooster itself is a **thin relay**: when you invoke it, the Bot constructs a prompt (including your input, the target user's public Discord profile, and recent visible channel context) and submits it to a **third-party large language model**, currently **Anthropic's Claude**. Anthropic's model generates the roast text, and Rooster posts the model's response back to your Discord channel. The operator does not author, pre-review, edit, or approve individual roasts before they are posted. All output is AI-generated, fictional, and intended as parody. See Section 7 ("AI-generated content") for important details about how this affects responsibility for output.
 
 ## 2. Eligibility
 
@@ -22,7 +22,7 @@ You must be at least 13 years old (or the minimum age required to use Discord in
 
 If you add Rooster to a Discord server, you represent that you have authority to do so. As a server admin you are responsible for:
 
-- Configuring Rooster's "spice" level, allowed channels, and dossier settings appropriately for your community.
+- Configuring Rooster's "spice" level and allowed channels appropriately for your community.
 - Communicating to your server members that Rooster is active and that their messages may be used to generate roasts.
 - Enforcing your server's own rules. Rooster is a tool; you remain responsible for what happens in your server.
 

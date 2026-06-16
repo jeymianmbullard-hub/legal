@@ -6,7 +6,7 @@ title: Rooster — Privacy Policy
 # Rooster — Privacy Policy
 
 **Effective date:** June 9, 2026
-**Last updated:** June 9, 2026 (added /rooster no_thanks + /rooster report)
+**Last updated:** June 16, 2026 (Rooster no longer stores any profile, summary, or message history of individual users)
 
 This Privacy Policy explains what data **Rooster** ("the Bot," "we," "us") collects when you use it in a Discord server, how we use that data, who we share it with, and the rights you have over it. Rooster is operated by Jey M. Bullard.
 
@@ -16,32 +16,33 @@ Rooster is a Discord bot that produces comedic roasts. The Bot itself runs on in
 
 ## 2. What we collect
 
-We collect only the minimum needed to make the Bot work. Specifically:
+We collect only the minimum needed to make the Bot work. **Rooster does not build or store any profile of individual users** — no saved "facts," quotes, or message history about you. Specifically:
 
 | Category | What | Why |
 |---|---|---|
-| **Server config** | Discord guild (server) ID, your chosen spice level, interjection rate, dossier on/off, allowed channels, premium subscription status | To remember each server's preferences and entitlements |
-| **User dossier** *(if enabled)* | Discord user ID, plus a short text "facts" summary and recent "quotes" extracted from messages in channels where Rooster is active | To personalize roasts about a user (e.g. inside jokes, recurring themes) |
+| **Server config** | Discord guild (server) ID, your chosen spice level, interjection rate, allowed channels, premium subscription status | To remember each server's preferences and entitlements |
 | **Roast log** | Guild ID, channel ID, target user ID, and the roast text Rooster produced, with a timestamp | For abuse review, debugging, and quota enforcement |
 | **Usage counters** | Per-server roast counts within the current billing period | To enforce the tier quota |
+| **Opt-out list** | Discord user IDs of people who have run `/rooster no_thanks` | To make sure opted-out users are never roasted |
 | **Subscription records** | Discord-provided SKU ID, tier, expiration timestamp | To unlock premium features for paying servers |
 
 We do **not** collect:
 
+- Any stored profile, summary, or saved history of an individual user's messages.
 - Your Discord email address, password, IP address, or payment details.
 - Messages in channels Rooster has no access to.
 - Voice, video, or attachments.
 - Direct messages, unless you DM the Bot directly.
 
-## 3. How dossiers work
+## 3. How message content is used
 
-When the dossier feature is enabled for a server (it can be turned off by a server admin), Rooster passively reads messages in channels it has access to and builds a small per-user text summary. The dossier is **specific to that server** — your dossier in Server A is not shared with Server B. The dossier is short (a few hundred characters of distilled "facts" and "quotes") and is used only as context when generating a roast about that user in that server.
+When Rooster is triggered (a slash command, a mention, or a random interjection), it reads the triggering message and a small amount of recent visible channel context, includes them in a prompt to Anthropic's Claude API, and posts the generated reply. **This message content is used only in the moment to generate that one response and is not retained afterward** — it is not saved to a database, summarized, or used to build a profile. The only thing kept from a roast is the generated roast text itself (see "Roast log" above), for abuse review and quota enforcement.
 
 ## 4. Sub-processors
 
 We share data with the following third parties strictly as needed to operate the Bot:
 
-- **Anthropic, PBC** — Anthropic is both a data processor and the **actual generator of the roast text**. When Rooster is invoked, it sends a prompt (which may include the target's username, the requesting user's input, and the target's dossier for that server) to Anthropic's Claude API; Anthropic's model produces the roast text that Rooster then posts in Discord. Your prompts and the resulting outputs are subject to [Anthropic's Privacy Policy](https://www.anthropic.com/legal/privacy) and [Usage Policy](https://www.anthropic.com/legal/aup).
+- **Anthropic, PBC** — Anthropic is both a data processor and the **actual generator of the roast text**. When Rooster is invoked, it sends a prompt (which may include the target's username, the requesting user's input, and recent channel context) to Anthropic's Claude API; Anthropic's model produces the roast text that Rooster then posts in Discord. Your prompts and the resulting outputs are subject to [Anthropic's Privacy Policy](https://www.anthropic.com/legal/privacy) and [Usage Policy](https://www.anthropic.com/legal/aup).
 - **Discord, Inc.** — Rooster runs on Discord's platform. Discord delivers the messages and events Rooster reacts to and handles all premium subscription billing. See [Discord's Privacy Policy](https://discord.com/privacy).
 - **GitHub, Inc.** — Hosts this Privacy Policy and our Terms of Service (no user data is sent to GitHub).
 
@@ -50,9 +51,9 @@ We do not sell your data, and we do not share it with advertisers.
 ## 5. Retention
 
 - **Server config:** kept while the Bot is in your server; deleted when the Bot is removed.
-- **Dossiers:** kept until wiped via the commands below, until the dossier feature is disabled for the server, or until the Bot is removed from the server.
 - **Roast log:** retained up to 90 days for abuse review, then deleted.
 - **Usage counters:** reset at the end of each billing period; historical counts purged after 90 days.
+- **Opt-out list:** kept until you run `/rooster yes_roast_me`, so your opt-out persists across servers.
 - **Subscription records:** retained while the subscription is active and for up to 1 year after expiration for accounting purposes.
 
 We may keep anonymized, aggregated statistics (e.g. "total roasts generated this month across all servers") indefinitely; these contain no user or server identifiers.
@@ -62,11 +63,9 @@ We may keep anonymized, aggregated statistics (e.g. "total roasts generated this
 You have controls built directly into the Bot:
 
 - **`/rooster no_thanks`** — global opt-out. Once you run it, Rooster will refuse to roast you in **any server** it is in, regardless of who asks — including via slash command, mention, context menu, or random interjection. Run `/rooster yes_roast_me` to undo it.
-- **`/rooster dossier_optout`** — wipes your own dossier in the server where you run it. Future messages will rebuild it unless you re-run the command or a server admin disables the dossier feature.
-- **`/rooster dossier_wipe @user`** — server moderators can wipe any user's dossier in their server. Regular users can use this command to wipe their own dossier.
 - **`/rooster report`** (or right-click any Rooster message → Apps → **Report roast**) — flag a roast you believe crossed a line. Reports are logged for operator review.
-- **Server admins** can disable the dossier feature entirely, restrict Rooster to specific channels, or lower the spice level at any time.
-- **Removing Rooster from your server** deletes that server's config, dossiers, and usage counters within 30 days.
+- **Server admins** can restrict Rooster to specific channels, lower the spice level, or turn the Bot off at any time.
+- **Removing Rooster from your server** deletes that server's config and usage counters within 30 days.
 
 For any other request — access, correction, deletion of data we hold about you that you can't address with the commands above — email **jeymian.m.bullard@gmail.com** from the address associated with your Discord account or include your Discord user ID. We will respond within a reasonable time, typically within 30 days.
 
